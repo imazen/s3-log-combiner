@@ -66,7 +66,8 @@ pub fn run(args: RecompressArgs) -> io::Result<()> {
                 }
                 let path = &queue_ref[idx];
                 let mut local = Stats::default();
-                let result = process_file(path, keep_cols_ref, args_ref, &mut local, idx + 1, total);
+                let result =
+                    process_file(path, keep_cols_ref, args_ref, &mut local, idx + 1, total);
                 if let Err(e) = result {
                     eprintln!("FAIL  {}: {}", path.display(), e);
                     local.failed.push((path.clone(), e.to_string()));
@@ -221,11 +222,7 @@ fn process_file(
 
     if final_out.exists() {
         stats.skipped_output_exists += 1;
-        eprintln!(
-            "skip exists  {} -> {}",
-            path.display(),
-            final_out.display()
-        );
+        eprintln!("skip exists  {} -> {}", path.display(), final_out.display());
         return Ok(());
     }
 

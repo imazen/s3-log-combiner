@@ -8,10 +8,7 @@ use std::io::{BufRead, BufReader};
 fn main() -> std::io::Result<()> {
     let mut args = env::args().skip(1);
     let path = args.next().expect("usage: zstcat <path.zst> [n_lines]");
-    let n: usize = args
-        .next()
-        .map(|s| s.parse().unwrap_or(5))
-        .unwrap_or(5);
+    let n: usize = args.next().map(|s| s.parse().unwrap_or(5)).unwrap_or(5);
 
     let f = File::open(&path)?;
     let dec = zstd::stream::Decoder::new(BufReader::new(f))?;
